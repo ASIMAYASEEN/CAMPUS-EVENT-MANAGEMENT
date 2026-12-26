@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Campus Connect | University of Sahiwal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #123d32;
+    --dark: #092b23;
+    --gold: #d8b45c;
+    --cream: #faf7ef;
+    --light: #edf2ed;
+    --text: #26352e;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HOME PAGE */
+
+.hero {
+    min-height: 540px;
+
+    background:
+    linear-gradient(
+        rgba(5,35,27,.48),
+        rgba(5,35,27,.68)
+    ),
+    url("campus.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    color: white;
+    padding: 40px 20px;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 13px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f0d58d;
+    transform: translateY(-2px);
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-title h2 {
+    color: var(--green);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #69766f;
+    line-height: 1.6;
+}
+
+.welcome,
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+/* EVENTS */
+
+.events {
+    background: var(--light);
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 25px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.09);
+
+    transition: .3s;
+    border-bottom: 4px solid var(--gold);
+}
+
+.event-card:hover {
+    transform: translateY(-6px);
+}
+
+.event-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+}
+
+.event-info {
+    padding: 21px;
+}
+
+.event-info h3 {
+    color: var(--green);
+    font-size: 19px;
+    margin-bottom: 13px;
+    line-height: 1.4;
+}
+
+.event-info p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.event-info .btn {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* PAST EVENTS */
+
+.past-events {
+    background: var(--cream);
+}
+
+/* REGISTRATION */
+
+.register {
+    background: var(--light);
+}
+
+.form-container {
+    max-width: 750px;
+    margin: auto;
+
+    background: white;
+    padding: 32px;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+
+    border-top: 5px solid var(--gold);
+}
+
+.form-container label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #ccd6ce;
+    border-radius: 5px;
+
+    font-size: 15px;
+    background: white;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+    outline: 2px solid var(--gold);
+}
+
+.form-container button {
+    width: 100%;
+    margin-top: 22px;
+    font-size: 16px;
+}
+
+.form-note {
+    color: #68756d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--green);
+    color: white;
+    text-align: center;
+}
+
+.contact h2 {
+    color: var(--gold);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin: 14px 0;
+    line-height: 1.6;
+}
+
+.contact a {
+    color: #f2d88f;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        line-height: 2.2;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .section-title h2 {
+        font-size: 27px;
+    }
+
+    .form-container {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        Campus <span>Connect</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Upcoming Events</a>
+        <a href="#past">Past Events</a>
+        <a href="#register">Register</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Discover Events. Create Memories.</h1>
+
+        <p>
+            Welcome to Campus Connect, your platform for discovering
+            university events, celebrating talent and connecting
+            with the student community of the University of Sahiwal.
+        </p>
+
+        <a href="#events" class="btn">
+            Explore Events
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- WELCOME -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>Welcome to Campus Connect</h2>
+
+        <p>University of Sahiwal</p>
+
+    </div>
+
+    <div class="welcome">
+
+        <p>
+            Campus Connect is a student-friendly event management
+            website designed for the University of Sahiwal.
+            Students can explore upcoming events, view event details
+            and register for their favourite activities through
+            a simple online form.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- UPCOMING EVENTS -->
+
+<section class="events" id="events">
+
+    <div class="section-title">
+
+        <h2>Upcoming Events</h2>
+
+        <p>
+            Explore university festivals, celebrations and activities.
+        </p>
+
+    </div>
+
+    <div class="event-grid">
+
+
+        <!-- COMPUTER SCIENCE -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900"
+            alt="University celebration">
+
+            <div class="event-info">
+
+                <h3>Annual Festival – Computer Science</h3>
+
+                <p><b>Date:</b> 08 January 2027</p>
+
+                <p><b>Venue:</b> Computer Science Department</p>
+
+                <p>
+                    A department celebration featuring student
+                    performances, creative activities, fun competitions
+                    and exciting campus moments.
+                </p>
+
+                <button class="btn"
+                onclick="registerEvent('Annual Festival – Computer Science')">
+                    Register Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ECONOMICS -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=900"
+            alt="Students enjoying a celebration">
+
+            <div class="event-info">
+
+                <h3>Annual Festival – Economics</h3>
+
+                <p><b>Date:</b> 10 January 2027</p>
+
+                <p><b>Venue:</b> Economics Department</p>
+
+                <p>
+                    A student festival with group activities,
+                    presentations, cultural performances
+                    and enjoyable celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="registerEvent('Annual Festival – Economics')">
+                    Register Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- COMMERCE -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=900"
+            alt="Friends celebrating together">
+
+            <div class="event-info">
+
+                <h3>Annual Festival – Commerce</h3>
+
+                <p><b>Date:</b> 12 January 2027</p>
+
+                <p><b>Venue:</b> Commerce Department</p>
+
+                <p>
+                    A lively department event with student gatherings,
+                    fun activities, business ideas and group celebrations.
+                </p>
+
+                <button class="btn"
+                onclick="registerEvent('Annual Festival – Commerce')">
+                    Register Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MUSIC FESTIVAL -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900"
+            alt="Live music festival stage and audience">
+
+            <div class="event-info">
+
+                <h3>Music Festival</h3>
+
+                <p><b>Date:</b> 17 January 2027</p>
+
+                <p><b>Venue:</b> University Auditorium</p>
+
+                <p>
+                    Enjoy musical performances, live stage shows,
+                    singing and entertainment by talented students.
+                </p>
+
+                <button class="btn"
+                onclick="registerEvent('Music Festival')">
+                    Register Now
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ART EXHIBITION -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900"
+            alt="Paintings in an art exhibition">
+
+            <div class="event-info">
+
+                <h3>Art Exhibition</h3>
+
+                <p><b>Date:</b> 22 January 2027</p>
+
+                <p><b>Venue:</b> Main Campus Hall</p>
+
+                <p>
+                    Explore beautiful paintings, creative artwork,
+                    handmade crafts and artistic talent of students.
+                </p>
+
+                <button class="btn"
+                onclick="registerEvent('Art Exhibition')">
+                    Register Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PAST EVENTS -->
+
+<section class="past-events" id="past">
+
+    <div class="section-title">
+
+        <h2>Past Events</h2>
+
+        <p>
+            Memorable celebrations and literary activities at our university.
+        </p>
+
+    </div>
+
+    <div class="event-grid">
+
+
+        <!-- BONFIRE -->
+
+        <div class="event-card">
+
+            <img
+            src="https://images.unsplash.com/photo-1475738198235-4b30fc4a8b24?w=900"
+            alt="Outdoor bonfire gathering at night">
+
+            <div class="event-info">
+
+                <h3>Bonfire Night</h3>
+
+                <p><b>Date:</b> 05 December 2026</p>
+
+                <p><b>Venue:</b> University Main Ground</p>
+
+                <p>
+                    A memorable evening featuring a bonfire,
+                    student gathering, music and campus entertainment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- SPORTS GALA -->
+
+        <div class="event-card">
+
+            <img
+            src="https://uosahiwal.edu.pk/get-img/slider/98fbf344-e8d7-4520-a928-67a4250d7d04.jpg"
+            alt="University of Sahiwal Sports Gala">
+
+            <div class="event-info">
+
+                <h3>Sports Gala</h3>
+
+                <p><b>Date:</b> 15 December 2026</p>
+
+                <p><b>Venue:</b> University Sports Ground</p>
+
+                <p>
+                    A celebration of sports, teamwork,
+                    student participation and university spirit.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- MUSHaira -->
+
+        <div class="event-card">
+
+            <img
+            src="mushaira.jpg"
+            alt="Bayaad-e-Majeed Amjad Mushaira">
+
+            <div class="event-info">
+
+                <h3>Bayaad-e-Majeed Amjad Mushaira</h3>
+
+                <p><b>Date:</b> 17 December 2026</p>
+
+                <p><b>Venue:</b> University of Sahiwal</p>
+
+                <p>
+                    A literary gathering celebrating Urdu poetry
+                    and paying tribute to the great poet Majeed Amjad.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REGISTRATION FORM -->
+
+<section class="register" id="register">
+
+    <div class="section-title">
+
+        <h2>Event Registration</h2>
+
+        <p>
+            Fill in your details to register for an upcoming event.
+        </p>
+
+    </div>
+
+    <div class="form-container">
+
+        <form id="registrationForm">
+
+            <label for="studentName">Student Name</label>
+
+            <input type="text"
+            id="studentName"
+            placeholder="Enter your full name"
+            required>
+
+
+            <label for="fatherName">Father Name</label>
+
+            <input type="text"
+            id="fatherName"
+            placeholder="Enter your father name"
+            required>
+
+
+            <label for="department">Department</label>
+
+            <select id="department" required>
+
+                <option value="">Select Department</option>
+
+                <option>Computer Science</option>
+                <option>Economics</option>
+                <option>Commerce</option>
+                <option>Software Engineering</option>
+                <option>Information Technology</option>
+                <option>Other</option>
+
+            </select>
+
+
+            <label for="rollNumber">Roll Number</label>
+
+            <input type="text"
+            id="rollNumber"
+            placeholder="Enter your roll number"
+            required>
+
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+            id="email"
+            placeholder="Enter your email"
+            required>
+
+
+            <label for="phone">Contact Number</label>
+
+            <input type="tel"
+            id="phone"
+            placeholder="Enter your contact number"
+            required>
+
+
+            <label for="selectedEvent">Select Event</label>
+
+            <select id="selectedEvent" required>
+
+                <option value="">Choose an Event</option>
+
+                <option>Annual Festival – Computer Science</option>
+                <option>Annual Festival – Economics</option>
+                <option>Annual Festival – Commerce</option>
+                <option>Music Festival</option>
+                <option>Art Exhibition</option>
+
+            </select>
+
+
+            <button type="submit" class="btn">
+                Register Through WhatsApp
+            </button>
+
+            <p class="form-note">
+                Your registration details will be prepared
+                in a WhatsApp message. Review the details
+                and press Send in WhatsApp.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section>
+
+    <div class="section-title">
+
+        <h2>About Campus Connect</h2>
+
+    </div>
+
+    <div class="about">
+
+        <p>
+            Campus Connect aims to make university event information
+            easy to access. It provides students with event details,
+            dates, venues and a simple registration facility.
+            Our goal is to promote student participation and
+            make campus life more active and enjoyable.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>Have a question? Get in touch with us.</p>
+
+    <p>
+        <b>WhatsApp:</b>
+
+        <a href="https://wa.me/923039373184" target="_blank">
+            03039373184
+        </a>
+    </p>
+
+    <p>
+        <b>Email:</b>
+
+        <a href="mailto:asimayaseen195@gmail.com">
+            asimayaseen195@gmail.com
+        </a>
+    </p>
+
+    <p>
+        <b>Address:</b> Pakpattan Sharif
+    </p>
+
+    <p>
+        <b>University:</b>
+
+        <a href="https://uosahiwal.edu.pk/" target="_blank">
+            University of Sahiwal
+        </a>
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2027 Campus Connect | University of Sahiwal
+    </p>
+
+    <p>Designed for Students</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Select event and move to registration form
+
+function registerEvent(eventName) {
+
+    document.getElementById("selectedEvent").value = eventName;
+
+    document.getElementById("register").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// WhatsApp registration
+
+document.getElementById("registrationForm").addEventListener(
+"submit", function(event) {
+
+    event.preventDefault();
+
+    let studentName =
+    document.getElementById("studentName").value;
+
+    let fatherName =
+    document.getElementById("fatherName").value;
+
+    let department =
+    document.getElementById("department").value;
+
+    let rollNumber =
+    document.getElementById("rollNumber").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let phone =
+    document.getElementById("phone").value;
+
+    let selectedEvent =
+    document.getElementById("selectedEvent").value;
+
+
+    let message =
+    "Campus Connect Registration\n\n" +
+
+    "Student Name: " + studentName + "\n" +
+    "Father Name: " + fatherName + "\n" +
+    "Department: " + department + "\n" +
+    "Roll Number: " + rollNumber + "\n" +
+    "Email: " + email + "\n" +
+    "Contact Number: " + phone + "\n" +
+    "Selected Event: " + selectedEvent;
+
+
+    let whatsappURL =
+    "https://wa.me/923039373184?text=" +
+    encodeURIComponent(message);
+
+
+    window.open(whatsappURL, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
