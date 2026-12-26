@@ -1120,6 +1120,78 @@ footer p {
 }
 </style>
 
+<style>
+/* University Header Background */
+header {
+    background:
+    linear-gradient(rgba(20, 10, 40, 0.45),
+                    rgba(20, 10, 40, 0.55)),
+    url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUuPINao8bD_PHk8cwPClMi1kbE2BpGWUW__Bs8FZxnQ&s')
+    center center / cover no-repeat !important;
+
+    min-height: 300px !important;
+    padding: 65px 20px !important;
+    text-align: center !important;
+}
+
+header h1,
+header h2,
+header h3,
+header p {
+    color: white !important;
+    text-shadow: 2px 2px 6px black !important;
+}
+</style>
+<!-- University Header CSS -->
+<style>
+/* Aapka pehle wala university background code */
+</style>
+
+
+<!-- Bonfire Event Picture Code -->
+<style>
+.bonfire-auto-image {
+    width: 100%;
+    max-width: 500px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px auto;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const events = document.querySelectorAll(
+        ".event-card, .event, .card, article"
+    );
+
+    events.forEach(function(event) {
+        if (
+            event.innerText.toLowerCase().includes("bonfire") &&
+            !event.querySelector(".bonfire-auto-image")
+        ) {
+            const img = document.createElement("img");
+
+            img.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJI2BEo9lgngpjuYQbsU0hLGavJ8BU3D0nd8xauEeXbg&s=10";
+
+            img.alt = "Bonfire Event";
+            img.className = "bonfire-auto-image";
+
+            const heading = event.querySelector("h1, h2, h3, h4");
+
+            if (heading) {
+                heading.insertAdjacentElement("afterend", img);
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
 </body>
 </html>
 <style>
